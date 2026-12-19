@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><link rel="icon" href="data:,"><title>인출실험실(오답 복습)</title><style>
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#182537;font:15px/1.55 -apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}main{max-width:720px;margin:auto;padding:16px}h1{font-size:24px;line-height:1.3;margin:5px 0}h2{font-size:18px;margin:8px 0}h3{font-size:16px;margin:8px 0}p{margin:7px 0}small,.muted{color:#49566a;font-size:13px}.badge{display:inline-block;border:1px solid #b0bdcc;border-radius:4px;padding:2px 7px;font-size:12px;color:#203c60;margin-right:4px}.scenario{background:#fff2df;border-color:#a45b11;color:#804000}section,details,.card{border:1px solid #d4dae3;border-radius:8px;padding:12px;margin:10px 0;background:white}summary{cursor:pointer;font-weight:bold;padding:6px 0}button,a.btn{border:1px solid #233f62;background:white;color:#233f62;border-radius:5px;min-height:44px;padding:8px 12px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}button.primary,a.primary{background:#233f62;color:white}button:disabled{background:#e6e9ee;color:#536072;border-color:#b5bfc9;cursor:not-allowed}label{display:block;font-weight:600;margin:7px 0 4px}input:not([type=radio]):not([type=checkbox]),textarea,select{width:100%;min-height:44px;padding:8px;border:1px solid #79899c;border-radius:4px;font:inherit;background:white;color:#182537}input[type=radio],input[type=checkbox]{accent-color:#233f62;min-width:18px;height:18px;margin-right:8px}textarea{resize:vertical;min-height:56px}.choice{display:flex;align-items:center;min-height:44px;font-weight:400;border-bottom:1px solid #dce1e7;padding:4px}.row{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.two>*{min-width:0}.warning{background:#fff3e2;color:#743d08;border-left:4px solid #a85a16;padding:8px;margin:6px 0}.ok{color:#174f43;background:#edf6f2;padding:7px}.locked{background:#f2f5f8;padding:9px;border-left:4px solid #233f62;overflow-wrap:anywhere}.stat{font-weight:bold;color:#233f62}.item{border-bottom:1px solid #d4dae3;padding:6px 0;overflow-wrap:anywhere}footer{border-top:1px solid #d4dae3;padding:14px 0;font-size:12px;color:#49566a;margin-top:14px}a{color:#233f62}ol{padding-left:23px;margin:6px 0}#msg:empty{display:none}#msg{padding:8px;background:#fff3e2;color:#743d08}input[type=file]{max-width:100%}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #a45b11;outline-offset:2px}@media(max-width:420px){main{padding:12px}section,details,.card{padding:10px}h1{font-size:22px}.two{gap:6px}}
+</style></head><body><main><header><span class="badge">교과 학습 × 메타인지형</span><span class="badge">B 표준</span><span id="scenario"></span><h1>인출실험실(오답 복습)</h1><small>가상 데이터 · 기록은 이 기기 브라우저에만 저장 · AI 연결 없이 작동</small></header><details id="guide" open><summary>1분 체험 안내</summary><ol><li>1번에서 A를 고르고 근거와 확신도 80%를 저장합니다.</li><li>힌트 2단계를 열고 C로 고친 뒤 새로고침해 첫 판단이 남는지 봅니다.</li><li>복습 일정에서 확신한 오답이 다음 날 맨 위에 놓이는지 확인합니다.</li></ol></details><div id="msg" role="status"></div><div id="app"></div><footer>연세IT미래교육원 · 숭실대학교 바이브코딩 집중교육 제안용 시연물<br><a href="../">세 시연물 한 번에 보기</a></footer></main><script type="application/json" id="question-bank">
+{
+  "unit": "가설검정",
+  "questions": [
+    {
+      "id": "pvalue",
+      "title": "유의확률 0.03의 해석",
+      "stem": "어떤 양측 z검정에서 유의확률(p값)이 0.03으로 나왔습니다. 올바른 해석은 무엇인가요?",
+      "choices": {
+        "A": "귀무가설이 참일 확률이 3%다.",
+        "B": "대립가설이 참일 확률이 97%다.",
+        "C": "귀무가설과 모형 가정이 맞다면, 관측값만큼 또는 그보다 극단적인 결과가 나올 확률이 0.03이다.",
+        "D": "실험 결과가 우연일 확률이 3%다."
+      },
+      "answer": "C",
+      "hints": [
+        "p값은 어떤 가정을 참이라고 놓고 계산하나요?",
+        "p값이 말하는 대상은 '가설이 맞을 확률'인가요, '그 가정 아래에서 이런 데이터가 나올 확률'인가요?"
+      ],
+      "explanation": "p값은 귀무가설과 모형 가정 아래에서 검정통계량이 관측값만큼 또는 더 극단적으로 나올 확률입니다. 양측 검정은 두 꼬리의 확률을 합칩니다."
+    },
+    {
+      "id": "packing",
+      "title": "포장기 충전량",
+      "stem": "포장기의 평균 충전량이 표시량 500g과 다른지 양측 검정했더니 p값이 0.12였습니다. 유의수준 0.05에서 올바른 결론은 무엇인가요?",
+      "choices": {
+        "A": "평균 충전량이 500g일 확률이 12%다.",
+        "B": "평균 충전량이 500g과 다르다고 판단할 근거가 부족하다.",
+        "C": "평균 충전량이 정확히 500g임이 증명되었다.",
+        "D": "제품의 12%가 불량이다."
+      },
+      "answer": "B",
+      "hints": [
+        "p값과 유의수준 중 어느 쪽이 큰가요?",
+        "기각하지 못한 것과 귀무가설이 증명된 것은 같은 뜻인가요?"
+      ],
+      "explanation": "0.12 > 0.05이므로 귀무가설을 기각하지 못합니다. 기각하지 못했다고 500g이 증명된 것은 아닙니다."
+    },
+    {
+      "id": "sensor",
+      "title": "센서 수명",
+      "stem": "새 센서의 평균 수명이 기존 1,000시간보다 길다는 주장을 검정하려 합니다. 대립가설로 알맞은 것은 무엇인가요?",
+      "choices": {
+        "A": "μ = 1000",
+        "B": "μ ≠ 1000",
+        "C": "μ < 1000",
+        "D": "μ > 1000"
+      },
+      "answer": "D",
+      "hints": [
+        "주장하고 싶은 내용은 귀무가설과 대립가설 중 어디에 두나요?",
+        "'길다'는 한쪽 방향인가요, 양쪽 방향인가요?"
+      ],
+      "explanation": "보이고 싶은 주장 '더 길다'를 대립가설 μ > 1000으로 두는 단측 검정입니다."
+    }
+  ]
+}
+</script><script>
+const TYPE="review";
+
+const $=id=>document.getElementById(id), Q=new URLSearchParams(location.search);
+const scenario=Q.get('scenario'), key='ssu-demo:'+TYPE+':v1';
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const copy=x=>JSON.parse(JSON.stringify(x));
+function dateISO(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+function day(s,n=0){let d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return dateISO(d)}
+const today=/^\d{4}-\d\d-\d\d$/.test(Q.get('today')||'')?Q.get('today'):dateISO(new Date());
+function stamp(){return new Date().toISOString()}
+function save(){try{if(scenario)sessionStorage.setItem(key+':'+scenario+':'+today,JSON.stringify(state));else localStorage.setItem(key,JSON.stringify(state))}catch(e){msg('기록 저장 실패: 브라우저 저장 공간을 확인하세요.')}}
+function load(make){try{const v=JSON.parse((scenario?sessionStorage.getItem(key+':'+scenario+':'+today):localStorage.getItem(key))||'null');if(v&&valid(v))return v}catch(e){}return make()}
+function msg(t){$('msg').textContent=t}
+function download(name,body,mime='application/json'){const u=URL.createObjectURL(new Blob([body],{type:mime}));const a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+function exp(){download(TYPE+'-records.json',JSON.stringify(state,null,2))}
+async function imp(f){try{let n=JSON.parse(await f.text());if(!valid(n))throw Error('기록 양식이 다릅니다.');state=n;save();render();msg('기록을 복원했습니다.')}catch(e){msg('불러오기 실패: '+e.message)}}
+const controls='<div class="row"><button id="export">기록 내보내기</button><button id="import">기록 불러오기</button><button id="reset">처음부터 다시</button></div><input id="importFile" type="file" accept=".json,application/json" hidden aria-label="기록 파일">';
+function bindCommon(){$('export').onclick=exp;$('import').onclick=()=>$('importFile').click();$('importFile').onchange=e=>{if(e.target.files[0])imp(e.target.files[0])};$('reset').onclick=()=>{if(confirm('이 도구의 기록을 초기화할까요?')){state=initial(false);save();render();msg('초기화했습니다.')}}}
+function chosen(name){return document.querySelector('input[name="'+name+'"]:checked')?.value}
+function radios(name,options,selected=''){return Object.entries(options).map(([k,v])=>'<label class="choice"><input type="radio" name="'+name+'" value="'+esc(k)+'" '+(selected===k?'checked':'')+'>'+esc(v)+'</label>').join('')}
+function fileInput(id,handler){$(id).onchange=async e=>{if(e.target.files[0])await handler(e.target.files[0]);e.target.value=''}}
+
+const bank=JSON.parse($('question-bank').textContent);
+function valid(s){return s&&s.records&&typeof s.records==='object'&&bank.questions.some(q=>q.id===s.id)&&typeof s.shuffle==='boolean'&&['question','schedule'].includes(s.view)&&Object.entries(s.records).every(([id,r])=>bank.questions.some(q=>q.id===id)&&Array.isArray(r.attempts)&&r.attempts.length>0&&r.attempts.every(a=>['A','B','C','D'].includes(a.choice)&&typeof a.reason==='string'&&Number.isFinite(a.confidence)))}
+function attempt(choice,reason,confidence,hintLevel){return{choice,reason,confidence,hintLevel,at:stamp()}}
+function record(q,a){return{attempts:[a],hintLevel:0,reviewDate:day(today,a.choice===q.answer?3:1),priority:a.choice===q.answer?0:a.confidence}}
+function initial(sample=true){let s={id:'pvalue',records:{},shuffle:false,view:Q.get('view')==='schedule'?'schedule':'question'};if(sample&&scenario==='corrected'){let [p,b,c]=bank.questions;s.records.pvalue=record(p,attempt('A','p값이 귀무가설이 맞을 확률이라서',80,0));s.records.pvalue.hintLevel=2;s.records.pvalue.attempts.push(attempt('C','귀무가설이 맞다고 놓고 계산한 극단값 확률',60,2));s.records.packing=record(b,attempt('B','0.12 > 0.05',70,0));s.records.sensor=record(c,attempt('D','더 길다는 주장',90,0))}return s}
+let state=load(initial);
+function render(){let q=bank.questions.find(x=>x.id===state.id),r=state.records[q.id],last=r?.attempts.at(-1),done=last?.choice===q.answer;
+let h='<div class="row"><button id="questions">문제 풀이</button><button id="schedule">복습 일정</button></div>';
+if(state.view==='schedule'){h+='<section><h2>복습 일정</h2>'+Object.entries(state.records).sort((a,b)=>a[1].reviewDate.localeCompare(b[1].reviewDate)||b[1].priority-a[1].priority).map(([id,r])=>'<div class="item" data-review="'+id+'"><b>'+r.reviewDate.slice(5)+'　'+esc(bank.questions.find(q=>q.id===id).title)+'</b><br><small>'+(r.priority?'확신한 오답 '+r.priority+'%':'도움 없이 정답')+'</small> <button data-q="'+id+'">기록 보기</button></div>').join('')+'</section>'}
+else{let order=state.shuffle?[...bank.questions].reverse():bank.questions;h+='<section><div class="row">'+order.map(x=>'<button data-q="'+x.id+'" '+(x.id===q.id?'class="primary"':'')+'>'+ (bank.questions.indexOf(x)+1)+'번</button>').join('')+'</div><h2>'+esc(q.title)+'</h2><p>'+esc(q.stem)+'</p>';
+if(r){const a=r.attempts[0];h+='<div class="two"><div class="locked"><b>첫 판단 · 잠금</b><br>'+a.choice+' · '+a.confidence+'%<br><small>'+esc(a.reason)+'</small></div>'+(r.attempts.length>1?'<div class="locked"><b>최종 답</b><br>'+last.choice+' · '+last.confidence+'%<br><small>'+esc(last.reason)+'</small></div>':'<div class="locked">정정 전</div>')+'</div>'}
+if(done){h+='<p class="ok"><b>정답</b> '+esc(q.explanation)+'</p><p>복습일 <b>'+r.reviewDate+'</b></p>'}
+else{if(r){h+='<p class="warning">오답 · 최초 판단은 유지합니다.</p>'+q.hints.slice(0,r.hintLevel).map((x,i)=>'<p class="locked">힌트 '+(i+1)+'　'+esc(x)+'</p>').join('')+(r.hintLevel<2?'<button id="hint">힌트 '+(r.hintLevel+1)+' 열기</button>':'')}
+if(!r||r.hintLevel){let pre=!r&&scenario==='first-judgment'&&q.id==='pvalue';h+=radios('choice',q.choices,pre?'A':'')+'<label for="reason">근거 (필수)</label><textarea id="reason">'+(pre?'p값이 귀무가설이 맞을 확률이라서':'')+'</textarea><label for="confidence">확신도 <output id="confidenceValue">'+(pre?80:50)+'</output>%</label><input id="confidence" type="range" min="0" max="100" step="10" value="'+(pre?80:50)+'"><button id="submit" class="primary">'+(r?'다시 답하기':'제출')+'</button>'}}
+h+='</section>'}
+h+='<details><summary>설정 · 기록 관리</summary><label><input id="shuffle" type="checkbox" '+(state.shuffle?'checked':'')+'>문항 순서 섞기</label>'+controls+'</details>';$('app').innerHTML=h;bindCommon();const update=()=>{save();render()};$('questions').onclick=()=>{state.view='question';update()};$('schedule').onclick=()=>{state.view='schedule';update()};$('shuffle').onchange=e=>{state.shuffle=e.target.checked;update()};document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{state.id=b.dataset.q;state.view='question';update()});
+if($('confidence'))$('confidence').oninput=e=>$('confidenceValue').value=e.target.value;
+if($('hint'))$('hint').onclick=()=>{r.hintLevel++;update()};
+if($('submit'))$('submit').onclick=()=>{let c=chosen('choice'),why=$('reason').value.trim(),confidence=+$('confidence').value;if(!c||!why){msg('답과 근거를 모두 입력하세요.');return}if(r&&r.attempts.at(-1).choice===q.answer)return;let a=attempt(c,why,confidence,r?.hintLevel||0);if(!r)state.records[q.id]=record(q,a);else r.attempts.push(a);msg('');update()};
+}
+
+if(scenario) $("scenario").innerHTML='<span class="badge scenario">시연 상태</span>';if(Q.get("shot")==="1")$("guide").open=false;render();
+</script></body></html>
