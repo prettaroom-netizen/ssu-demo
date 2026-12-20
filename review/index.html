@@ -234,6 +234,7 @@ function record(q,a){return{attempts:[a],hintLevel:0,reviewDate:day(today,a.choi
 function initial(sample=true){let s={id:'pvalue',records:{},shuffle:false,view:Q.get('view')==='schedule'?'schedule':'question'};if(sample&&scenario==='corrected'){let bank=base;let [p,b,c]=bank.questions;s.records.pvalue=record(p,attempt('A','p값이 귀무가설이 맞을 확률이라서',80,0));s.records.pvalue.hintLevel=2;s.records.pvalue.attempts.push(attempt('C','귀무가설이 맞다고 놓고 계산한 극단값 확률',60,2));s.records.packing=record(b,attempt('B','0.12 > 0.05',70,0));s.records.sensor=record(c,attempt('D','더 길다는 주장',90,0))}return s}
 
 let state=load(initial),exam=null,result=null;
+if(scenario==='corrected'&&Q.get('view')==='schedule')state.view='schedule';
 if(!scenario && Object.values(state.records).some(r=>r.reviewDate<=today))state.view='schedule';
 function resetUI(){exam=null;result=null}
 const qs=()=> (state.bank||base).questions;

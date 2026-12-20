@@ -30,6 +30,7 @@ const base=process.argv[2]||'http://127.0.0.1:8129/';
  assert((await read()).includes('25%p'));let val=()=>p.locator('#graph .big').innerText();assert.equal(await val(),'50.00%');await snap('plot');await check('prediction and posterior');
  await fill('#amount',10);assert.equal(await val(),'8.33%');await fill('#amount',400);assert.equal(await val(),'85.71%');await check('curve bounds');
  await click('#questions');await p.check('[value=alarm]');await fill('#answer','8.33');await fill('#reason','테스트 108개');await click('#first');
+ await click('#result');assert.equal(await p.locator('#dayCount').innerText(),'1 / 1개');await show('hint/','2027-03-03');assert.equal(await p.locator('#dayCount').innerText(),'0 / 0개');assert((await read()).includes('1 / 1 · 100%'));await check('daily count reset');
  let q=await p.evaluate(()=>JSON.parse(JSON.stringify(base)));q.unit='공장 2';await upload('#bankFile',q);await p.locator('#msg').filter({hasText:'새 단원'}).waitFor();
  await p.locator('details').last().evaluate(d=>d.open=true);await p.selectOption('#unit','조건부확률');assert((await read()).includes('테스트 108개'));await click('#old button');assert((await read()).includes('테스트 108개'));await check('restore prior unit');
  await show('deadline/');await click('#preview');await snap('compare');assert((await read()).includes('충돌 0일'));await click('#apply');await p.reload();
