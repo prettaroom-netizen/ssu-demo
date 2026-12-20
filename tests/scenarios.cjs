@@ -13,7 +13,7 @@ const base=process.argv[2]||'http://127.0.0.1:8129/';
  const check=async title=>{assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,title+' layout');count++};
  const snap=async title=>{if(process.env.CAPTURE&&width===390)await p.screenshot({path:title+'.png'})};
  const answer=async(c,v)=>{await p.check('input[name=choice][value='+c+']');await fill('#reason','검정 조건');await fill('#confidence',v);await click('#submit')};
- await show('');assert.equal(await p.locator('.book').count(),3);await check('workshop');
+ await show('');assert.equal(await p.locator('.work').count(),3);await check('workshop');
  await show('review/');await answer('A',80);await click('#hint');await click('#hint');await answer('C',60);
  await show('review/','2027-03-03');assert.equal(await p.locator('[data-review=pvalue]').count(),1);
  await click('[data-test=pvalue]');assert.equal(await p.locator('input[name=choice]').count(),4);

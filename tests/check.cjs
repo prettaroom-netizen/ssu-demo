@@ -28,7 +28,7 @@ async function main(){
   async function selectQ(i){await page.locator('[data-idx="'+i+'"]').click()}
   async function restore(){const before=await get();await page.locator('details').last().evaluate(e=>e.open=true);if(!await page.locator('#export').isVisible())await page.locator('#export').scrollIntoViewIfNeeded();
    const d=page.waitForEvent('download');await click('export');const f=await d;const file=path.join(out,tag+'-'+width+'-'+await page.evaluate(()=>TYPE)+'.json');await f.saveAs(file);await click('reset');await page.locator('#importFile').setInputFiles(file);await page.waitForFunction(()=>document.querySelector('#msg').textContent.includes('복원'));assert.deepEqual(await get(),before)}
-  await test('gallery',async()=>{await go('');assert.equal(await page.locator('section a').count(),3)});
+  await test('gallery',async()=>{await go('');assert.equal(await page.locator('.worklinks a:first-child').count(),3);assert.equal(await page.locator('.worklinks a:last-child').count(),3)});
   await test('A-1',async()=>{await fresh('hint/');await click('first');assert.equal(Object.keys((await get()).units['조건부확률']).length,0);assert.equal(await page.getByRole('button',{name:'힌트 1 열기'}).isDisabled(),true)});
   await test('A-2',async()=>{await first(30,'total');await hintLevel(2);await retry(8.33);let r=(await get()).units['조건부확률'].q1;assert.equal(r.first.answer,30);assert.equal(r.correctFinal,true)});
   await test('A-3',async()=>{await fresh('hint/');for(let [i,a] of [8.33,50,27.94].entries()){await selectQ(i);await first(a);assert.equal((await get()).units['조건부확률']['q'+(i+1)].correctFirst,true)}});
@@ -61,4 +61,3 @@ async function main(){
  await browser.close();fs.writeFileSync(path.join(out,tag+'-test.json'),JSON.stringify(report,null,2));console.log(JSON.stringify({total:report.length,passed:report.filter(x=>x.pass).length,failed:report.filter(x=>!x.pass)}));if(report.some(x=>!x.pass))process.exitCode=1;
 }
 main().catch(e=>{console.error(e);process.exit(1)});
-
