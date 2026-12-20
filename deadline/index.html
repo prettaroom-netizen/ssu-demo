@@ -1,9 +1,71 @@
-<!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><link rel="icon" href="data:,"><title>마감 역산 알림</title><style>
-*{box-sizing:border-box}body{margin:0;background:#fff;color:#182537;font:15px/1.55 -apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}main{max-width:720px;margin:auto;padding:16px}h1{font-size:24px;line-height:1.3;margin:5px 0}h2{font-size:18px;margin:8px 0}h3{font-size:16px;margin:8px 0}p{margin:7px 0}small,.muted{color:#49566a;font-size:13px}.badge{display:inline-block;border:1px solid #b0bdcc;border-radius:4px;padding:2px 7px;font-size:12px;color:#203c60;margin-right:4px}.scenario{background:#fff2df;border-color:#a45b11;color:#804000}section,details,.card{border:1px solid #d4dae3;border-radius:8px;padding:12px;margin:10px 0;background:white}summary{cursor:pointer;font-weight:bold;padding:6px 0}button,a.btn{border:1px solid #233f62;background:white;color:#233f62;border-radius:5px;min-height:44px;padding:8px 12px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}button.primary,a.primary{background:#233f62;color:white}button:disabled{background:#e6e9ee;color:#536072;border-color:#b5bfc9;cursor:not-allowed}label{display:block;font-weight:600;margin:7px 0 4px}input:not([type=radio]):not([type=checkbox]),textarea,select{width:100%;min-height:44px;padding:8px;border:1px solid #79899c;border-radius:4px;font:inherit;background:white;color:#182537}input[type=radio],input[type=checkbox]{accent-color:#233f62;min-width:18px;height:18px;margin-right:8px}textarea{resize:vertical;min-height:56px}.choice{display:flex;align-items:center;min-height:44px;font-weight:400;border-bottom:1px solid #dce1e7;padding:4px}.row{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.two>*{min-width:0}.warning{background:#fff3e2;color:#743d08;border-left:4px solid #a85a16;padding:8px;margin:6px 0}.ok{color:#174f43;background:#edf6f2;padding:7px}.locked{background:#f2f5f8;padding:9px;border-left:4px solid #233f62;overflow-wrap:anywhere}.stat{font-weight:bold;color:#233f62}.item{border-bottom:1px solid #d4dae3;padding:6px 0;overflow-wrap:anywhere}footer{border-top:1px solid #d4dae3;padding:14px 0;font-size:12px;color:#49566a;margin-top:14px}a{color:#233f62}ol{padding-left:23px;margin:6px 0}#msg:empty{display:none}#msg{padding:8px;background:#fff3e2;color:#743d08}input[type=file]{max-width:100%}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #a45b11;outline-offset:2px}@media(max-width:420px){main{padding:12px}section,details,.card{padding:10px}h1{font-size:22px}.two{gap:6px}}
-@media(max-width:420px){body.shot{font-size:14px;line-height:1.35}body.shot section,body.shot details{padding:8px;margin:6px 0}body.shot summary{padding:2px 0}body.shot h2{margin:4px 0}body.shot p{margin:4px 0}body.shot .item{padding:4px 0}body.shot .warning{padding:5px;margin:4px 0}body.shot .choice{margin:2px 0;min-height:44px}body.shot textarea{min-height:44px}body.shot .badge{padding:1px 5px}}
-</style></head><body><main><header><span class="badge">학습 관리 × 자동화형</span><span class="badge">A 입문</span><span id="scenario"></span><h1>마감 역산 알림</h1><small>가상 데이터 · 기록은 이 기기 브라우저에만 저장 · AI 연결 없이 작동</small></header><details id="guide" open><summary>1분 체험 안내</summary><ol><li>겹침 경고에서 두 과제를 확인합니다.</li><li>데이터분석 프로젝트가 시험 기간을 피해 배치된 이유를 읽습니다.</li><li>.ics 파일을 휴대폰 캘린더에 등록하고 알림을 설정합니다.</li></ol></details><div id="msg" role="status"></div><div id="app"></div><footer>연세IT미래교육원 · 숭실대학교 바이브코딩 집중교육 제안용 시연물<br><a href="../">세 시연물 한 번에 보기</a></footer></main><script>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#173a83"><link rel="icon" href="data:,"><title>마감 역산 알림 · 연세IT미래교육원</title><style>
+*{box-sizing:border-box}
+:root{--ink:#122751;--navy:#16366f;--blue:#255ad4;--mist:#eaf1ff;--paper:#f3f6fc;--line:#dce4f2;--muted:#536682;--alert:#a44610;--orange:#ff9047;--shade:0 5px 18px #14356508;--round:18px;--mono:'SFMono-Regular',Consolas,monospace}
+body{margin:0;background:var(--paper);color:var(--ink);word-break:keep-all;overflow-wrap:anywhere;font:16px/1.57 'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif;letter-spacing:-.032em;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,ol{margin:0}h1,h2,h3{line-height:1.33;letter-spacing:-.055em;text-wrap:balance}
+h1{font-size:clamp(30px,3.4vw,43px);font-weight:800}h2{font-size:23px;margin-bottom:13px}h3{font-size:18px;margin:15px 0 9px}
+p{margin:8px 0 15px}small,.muted{font-size:14px;color:var(--muted)}a{color:inherit;text-decoration:none}
+.wrap{width:min(1120px,92%);margin:auto}button,input,select,textarea{font:inherit;letter-spacing:inherit;color:inherit}button,.btn{cursor:pointer;background:white;border:1px solid #cbd6e9;font-weight:700;font-size:14px;line-height:1.4;min-height:43px;padding:10px 15px;border-radius:10px;transition:background .16s,transform .16s;border-color:#cdd9eb}
+button:hover:not(:disabled),.btn:hover{background:var(--mist);border-color:#91b0ed}button:active:not(:disabled){transform:translateY(1px)}
+button.primary,.btn.primary{background:var(--blue);color:white;border-color:transparent}button.primary:hover:not(:disabled),.btn.primary:hover{background:var(--navy)}
+button:disabled{cursor:not-allowed;color:#67768d;background:#eef2f8;border-color:transparent}
+button.flat{border-color:transparent;background:transparent;color:var(--blue)}:focus-visible{outline:3px solid #ee8732;outline-offset:3px}
+input:not([type=range],[type=checkbox],[type=radio]),textarea,select{display:block;width:100%;border:1px solid #c6d2e5;background:#fbfcff;border-radius:10px;min-height:45px;padding:10px 12px;min-width:0}
+[hidden]{display:none!important}textarea{resize:vertical;min-height:68px;line-height:1.45}
+input[type=range]{width:100%;margin:7px 0;cursor:pointer}input{accent-color:var(--blue)}
+input[type=radio],input[type=checkbox]{margin:0 7px 0 0;width:18px;height:18px;vertical-align:middle;flex-shrink:0}
+label{display:block;font-weight:700;font-size:14px;margin:14px 0 5px}output{font-weight:800;color:var(--blue)}
+.row,.spread,.tabs,.logo,.hnav{display:flex;align-items:center;flex-wrap:wrap;gap:9px}.spread{justify-content:space-between}.row{margin-top:13px}
+.top{background:#fff;border-bottom:1px solid var(--line)}.top>.wrap{min-height:68px}
+.logo{font-size:18px;letter-spacing:-.055em;font-weight:800;gap:10px}.logo svg{width:36px;height:36px}.hnav{gap:24px;font-size:14px;font-weight:700;color:var(--muted)}
+.hnav a{padding:7px 0}.hnav a:hover,.hnav a[aria-current]{color:var(--blue)}.hnav a[aria-current]{box-shadow:0 2px var(--blue)}
+.hero{display:flex;justify-content:space-between;align-items:center;gap:15px;min-height:180px;padding:26px 0 22px}
+.hero p{color:var(--muted);margin:6px 0 0}.kicker{color:var(--blue);font-size:14px;font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.kicker span{background:var(--navy);color:white;font-size:12px;line-height:24px;padding:0 9px;border-radius:6px}
+.art{display:block;width:100%;height:auto}.hero>.art{width:193px;flex-shrink:0}
+.tabs{border-bottom:1px solid #ccd8ec;margin-bottom:20px;gap:20px}.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:11px 4px;margin-bottom:-1px;border-radius:0;color:var(--muted);font-size:16px}
+.tabs button[aria-pressed=true]{color:var(--blue);border-color:var(--blue)}.tabs .guide{margin-left:auto;font-size:14px}
+main{min-height:60vh}section,aside,article,div{min-width:0}
+.grid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);align-items:start;gap:21px}
+.stack{display:grid;gap:17px}.panel,details{background:white;box-shadow:var(--shade);border:1px solid var(--line);border-radius:var(--round);padding:25px}
+.panel>:last-child{margin-bottom:0}.panel>:first-child{margin-top:0}
+.info{background:var(--navy);color:white;border:0;position:relative;overflow:hidden}.info p,.info small{color:#dce8ff}.info button{color:var(--navy);border:0}.info .kicker{color:#c2d6ff}
+.info strong{color:#ffbd84}.info h2{margin:6px 0;font-size:23px}.big{font:700 34px/1.15 var(--mono);letter-spacing:-.06em}
+.two,.three{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.choice{display:flex;gap:6px;align-items:flex-start;font-weight:500;background:white;border:1px solid var(--line);font-size:15px;cursor:pointer;padding:12px 14px;border-radius:11px;margin:8px 0}
+.choice input{margin-top:3px}.choice:hover{background:#f5f8ff}.choice:has(:checked){background:#edf4ff;border-color:var(--blue);box-shadow:inset 0 0 0 .5px var(--blue)}
+.choice em{font:700 15px/1.55 var(--mono);min-width:19px;color:var(--blue)}
+.ok,.warning,.locked,.item,.soft{display:block;border-radius:12px;margin:12px 0;padding:14px 16px;font-size:15px}
+.ok,.locked,.soft{background:#edf4ff;color:var(--navy)}.locked{border-left:3px solid var(--blue);border-radius:3px 10px 10px 3px}
+.item{border:1px solid var(--line)}.warning{color:var(--alert);background:#fff1e4}
+.badge{display:inline-block;border-radius:6px;color:var(--navy);background:var(--mist);padding:4px 9px;font-weight:bold;font-size:13px;margin:3px 7px 3px 0}
+.num{font-family:var(--mono);letter-spacing:-.015em}.sub{color:var(--blue);font-size:13px;font-weight:bold;letter-spacing:.02em;margin:0 0 8px}.steps{padding-left:21px;line-height:1.7;font-size:15px}.steps li{margin:7px 0}.steps li::marker{color:var(--blue);font-weight:bold}
+.pager{display:flex;align-items:center;gap:7px;margin-bottom:16px;flex-wrap:wrap}.pager button{padding:6px 13px;font-size:14px;min-height:37px}.pager small{margin-left:auto}
+details{margin:18px 0;padding:16px 22px;font-size:15px}summary{cursor:pointer;font-weight:700;padding:4px 0}summary::marker{color:var(--blue)}details[open] summary{margin-bottom:12px}
+#msg:not(:empty){position:fixed;z-index:10;left:50%;bottom:24px;transform:translateX(-50%);color:white;background:var(--ink);max-width:95%;width:max-content;border-radius:12px;box-shadow:0 5px 25px #14386a33;padding:14px 22px;font-weight:bold;font-size:14px;pointer-events:none}
+footer{border-top:1px solid var(--line);margin:35px auto 0;padding:21px 0 32px;color:var(--muted);font-size:13px}footer a{color:var(--navy);font-weight:700}
+dialog{border:0;border-radius:18px;padding:25px;width:min(430px,93%);color:var(--ink);box-shadow:0 18px 90px #10244930}dialog::backdrop{background:#10244980}
+.sep{margin:18px 0;padding:0;border:none;border-top:1px solid var(--line)}
+.track{display:flex;background:var(--mist);width:100%;border-radius:7px;overflow:hidden;height:11px;margin:7px 0 15px}.track i{display:block;background:var(--blue);transition:width .25s}.track i+ i{background:var(--orange)}
+.info .track{background:#ffffff31}.info .track i{background:#ffb66d}
+.chart{display:block;max-width:100%;margin:10px 0}.meter{margin-top:16px}.meter .spread{font-size:14px}.meter b{color:var(--blue)}
+@media(max-width:820px){.grid{grid-template-columns:1fr;gap:15px}.hero>.art{width:148px}.hnav{gap:15px}.panel{padding:21px}.tabs{gap:12px}.stack{gap:14px}}
+@media(max-width:600px){body{font-size:15px}.wrap{width:calc(100% - 30px)}.top>.wrap{min-height:56px}.logo{font-size:16px;gap:7px}.logo svg{width:30px;height:30px}.top .hnav a:not(.home){display:none}.top .hnav{font-size:13px}.hero{position:relative;padding:23px 0 13px;min-height:0}.hero h1{font-size:26px;max-width:calc(100% - 60px)}.hero p{font-size:14px;margin-top:10px}.hero>.art{position:absolute;right:-4px;top:14px;width:88px}.kicker{font-size:12px;gap:6px}
+.tabs{gap:14px;margin-bottom:14px}.tabs button,.tabs .guide{font-size:14px;padding:10px 0}.tabs .guide{font-size:13px}.panel,details{padding:17px;border-radius:14px}.two,.three{gap:8px}.choice{padding:11px;font-size:15px}.item,.ok,.soft,.locked{padding:12px}small,.muted{font-size:13px}
+h2,.info h2{font-size:20px}h3{font-size:16px}button,.btn{padding:10px 12px}.row{gap:7px}input,textarea,select{font-size:16px}.big{font-size:30px}.grid>.stack{gap:12px}.pager button{padding:6px 11px}.pager small{font-size:12px}footer{margin-top:20px}
+}
+@media(max-width:370px){.hero>.art{width:68px}.hero h1{font-size:23px}.tabs{gap:10px}.tabs button{font-size:13px}.two{grid-template-columns:1fr}.panel{padding:14px}.wrap{width:calc(100% - 22px)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.dateRow{display:grid;grid-template-columns:85px 1fr;gap:12px;padding:15px 10px;border-top:1px solid var(--line);align-items:center}.dateRow.clash{background:#fff6eb;border-left:3px solid var(--orange);padding-left:7px}.date{display:block;font:700 21px/1.3 var(--mono)}.event{font-size:15px;display:flex;align-items:center;padding:4px 0;gap:4px}.event b{flex:1}.event small{font-size:13px}.badge.due{background:var(--navy);color:#fff}.badge.review{background:#eef1f6;color:var(--muted)}
+#taskarea{margin-top:18px}.planner h2{margin-bottom:0}#settingsPanel button{margin:12px 0}#notice{margin:8px 0}.planner .soft,.planner .warning{font-size:14px;line-height:1.7}.planner .btn{display:inline-block}
+@media(max-width:1010px){.event{flex-wrap:wrap}.event small{width:100%;padding-left:2px}}@media(max-width:820px){.sidecol{order:-1}.planner:has(#apply) .sidecol{order:1}.sidecol{gap:12px}.sidecol section{padding:16px}.sidecol h2{font-size:19px}.info p{margin-bottom:7px}.planner .two{grid-template-columns:1fr 1fr}#taskarea .three{grid-template-columns:1fr 1fr}#taskarea .three>div:first-child{grid-column:span 2}.dateRow{grid-template-columns:60px 1fr;gap:7px;padding-left:5px}.date{font-size:18px}.event{font-size:14px}.event b{min-width:74px}.badge{font-size:12px}.event small{font-size:12px}}</style></head><body>
+<header class="top"><div class="wrap spread"><a href="../index.html" class="logo"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#1c4fbf"/><path d="M8 11l10 4v17l-10-5zm24 0-10 4v17l10-5z" fill="white"/><path d="M15 7h10l-5 6z" fill="#ffaf6a"/></svg>연세IT미래교육원</a><nav class="hnav" aria-label="실습실"><a class="home" href="../index.html">실습실 홈</a><a href="../deadline/index.html" aria-current="page">마감 역산</a><a href="../hint/index.html" >조건부확률</a><a href="../review/index.html" >인출실험실</a></nav></div></header>
+<main class="wrap"><div class="hero"><div><div class="kicker"><span>A · 입문</span>학습 관리　/　자동화형 <b id="scenario"></b></div><h1>마감 역산 알림</h1><p>과제 마감일에서 거꾸로 계산하고, 겹친 작업일을 조정하세요.</p></div><svg class="art" aria-hidden="true" viewBox="0 0 260 190"><path d="M19 139l113 46 110-48-115-47z" fill="#b7cef9" opacity=".55"/><path d="M16 131L130 177 243 128" fill="none" stroke="#6594e6" stroke-dasharray="3 6"/><path d="M41 21v17m-8-8h16m163 38v16m-8-8h16" fill="none" stroke="#3972dd" stroke-width="3" stroke-linecap="round"/><circle cx="190" cy="20" r="4" fill="#ff9649"/><g stroke="#143a80" stroke-width="3" stroke-linejoin="round"><path d="M45 127l35-98 130 36 16 66-60 32z" fill="#2860d9"/><path d="M46 128l25-96 128 35-23 95z" fill="#fff"/><path d="M46 128l-6-6 26-98 130 35 3 8-128-35z" fill="#cfe0ff"/><g transform="matrix(1 .27 -.25 1 66 24)"><rect width="131" height="98" rx="7" fill="#fff"/><path d="M0 25V6Q0 0 7 0h117q7 0 7 7v18Z" fill="#2f69e3"/><path d="M26 10V-7M103 10V-7" stroke-linecap="round" stroke-width="7"/><g stroke="#b3cbf4" stroke-width="2"><path d="M11 47h110M11 68h110M32 32v56M55 32v56M78 32v56M101 32v56"/></g><rect x="12" y="50" width="40" height="14" rx="4" stroke="none" fill="#5a93fc"/><rect x="57" y="72" width="39" height="13" rx="4" stroke="none" fill="#96bafa"/><circle cx="89" cy="39" r="10" fill="#ff9949" stroke="none"/></g><circle cx="182" cy="132" r="30" fill="#ffad63"/><circle cx="178" cy="129" r="29" fill="#fff"/><circle cx="178" cy="129" r="22" fill="#ffab5c" stroke="none"/><path d="M178 115v14l12 5" fill="none" stroke-linecap="round"/></g></svg></div>
+<div id="msg" role="status"></div><div id="app"></div><dialog id="guide"><div class="sub">마감 역산 알림</div><h2>1분 체험 안내</h2><ol class="steps"><li>하루에 두 과제가 겹친 날짜를 살펴봅니다.</li><li>조정안을 열어 바뀌는 날짜와 하루 작업 시간을 비교합니다.</li><li>일정을 적용한 뒤 캘린더 파일을 내려받습니다.</li></ol><form method="dialog" class="row"><button class="primary">닫기</button></form></dialog></main><footer><div class="wrap spread"><div>연세IT미래교육원 · 숭실대학교 바이브코딩 집중교육 제안용 시연물<br>가상 데이터 · 입력 기록은 현재 브라우저에만 저장됩니다.</div><a href="../index.html">세 시연물 한 번에 보기 ↗</a></div></footer>
+<script>
 const TYPE="deadline";
+
 
 const $=id=>document.getElementById(id), Q=new URLSearchParams(location.search);
 const scenario=Q.get('scenario'), key='ssu-demo:'+TYPE+':v1';
@@ -15,34 +77,111 @@ const today=/^\d{4}-\d\d-\d\d$/.test(Q.get('today')||'')?Q.get('today'):dateISO(
 function stamp(){return new Date().toISOString()}
 function save(){try{if(scenario)sessionStorage.setItem(key+':'+scenario+':'+today,JSON.stringify(state));else localStorage.setItem(key,JSON.stringify(state))}catch(e){msg('기록 저장 실패: 브라우저 저장 공간을 확인하세요.')}}
 function load(make){try{const v=JSON.parse((scenario?sessionStorage.getItem(key+':'+scenario+':'+today):localStorage.getItem(key))||'null');if(v&&valid(v))return v}catch(e){}return make()}
-function msg(t){$('msg').textContent=t}
+let timeout;function msg(t){clearTimeout(timeout);$('msg').textContent=t;if(t)timeout=setTimeout(()=>$('msg').textContent='',5000)}
 function download(name,body,mime='application/json'){const u=URL.createObjectURL(new Blob([body],{type:mime}));const a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
 function exp(){download(TYPE+'-records.json',JSON.stringify(state,null,2))}
-async function imp(f){try{let n=JSON.parse(await f.text());if(!valid(n))throw Error('기록 양식이 다릅니다.');state=n;save();render();msg('기록을 복원했습니다.')}catch(e){msg('불러오기 실패: '+e.message)}}
+async function imp(f){try{if(f.size>3000000)throw Error('3MB 이하의 파일을 선택하세요.');let n=JSON.parse(await f.text());if(!valid(n))throw Error('기록 양식이 다릅니다.');state=n;resetUI();save();render();msg('기록을 복원했습니다.')}catch(e){msg('불러오기 실패: '+e.message)}}
 const controls='<div class="row"><button id="export">기록 내보내기</button><button id="import">기록 불러오기</button><button id="reset">처음부터 다시</button></div><input id="importFile" type="file" accept=".json,application/json" hidden aria-label="기록 파일">';
-function bindCommon(){$('export').onclick=exp;$('import').onclick=()=>$('importFile').click();$('importFile').onchange=e=>{if(e.target.files[0])imp(e.target.files[0])};$('reset').onclick=()=>{if(confirm('이 도구의 기록을 초기화할까요?')){state=initial(false);save();render();msg('초기화했습니다.')}}}
+function bindCommon(){$('how').onclick=()=>$('guide').showModal();$('export').onclick=exp;$('import').onclick=()=>$('importFile').click();$('importFile').onchange=e=>{if(e.target.files[0])imp(e.target.files[0])};$('reset').onclick=()=>{if(confirm('이 도구의 기록을 초기화할까요?')){state=initial(false);resetUI();save();render();msg('초기화했습니다.')}}}
 function chosen(name){return document.querySelector('input[name="'+name+'"]:checked')?.value}
 function radios(name,options,selected=''){return Object.entries(options).map(([k,v])=>'<label class="choice"><input type="radio" name="'+name+'" value="'+esc(k)+'" '+(selected===k?'checked':'')+'>'+esc(v)+'</label>').join('')}
 function fileInput(id,handler){$(id).onchange=async e=>{if(e.target.files[0])await handler(e.target.files[0]);e.target.value=''}}
 
-function valid(s){return s&&Array.isArray(s.tasks)&&Array.isArray(s.exams)&&Number.isInteger(s.review)&&s.review>=1&&s.review<=10&&Number.isInteger(s.block)&&s.block>=0&&s.block<=30&&s.tasks.every(t=>t.id&&t.name&&t.course&&/^\d{4}-\d\d-\d\d$/.test(t.due)&&Number.isInteger(t.days)&&t.days>=1&&t.days<=10)&&s.exams.every(e=>e.name&&e.start<=e.end)}
-function initial(){return{tasks:[{id:'t1',name:'통계학 과제 2',course:'통계학',due:day(today,13),days:3},{id:'t2',name:'경영학원론 보고서',course:'경영학원론',due:day(today,13),days:2},{id:'t3',name:'데이터분석 프로젝트',course:'데이터분석',due:day(today,55),days:3}],exams:[{name:'중간고사',start:day(today,48),end:day(today,52)}],review:1,block:2}}
+function tabs(set,view){return '<nav class="tabs" aria-label="실습 메뉴">'+Object.entries(set).map(([id,txt])=>'<button id="'+id+'" aria-pressed="'+(id===view)+'">'+txt+'</button>').join('')+'<button class="guide" id="how">사용법</button></nav>'}
+function topOfLab(){let y=document.querySelector('.tabs').getBoundingClientRect().top;if(y<0)window.scrollBy(0,y-8)}
+function meter(title,num,den){return '<div class="meter"><div class="spread"><span>'+title+'</span><b>'+(den?num+' / '+den+' · '+Math.round(num/den*100)+'%':'기록 없음')+'</b></div><div class="track"><i style="width:'+(den?100*num/den:0)+'%"></i></div></div>'}
+function fileJSON(k){return typeof k==='string'&&/^[a-z0-9_-]{1,40}$/i.test(k)&&!Object.hasOwn(Object.prototype,k)}
+function isDate(s){return typeof s==='string'&&/^20\d\d-\d\d-\d\d$/.test(s)&&day(s)===s}
+function listOK(a){return Array.isArray(a)&&a.length>=1&&a.length<=60}
+function valid(s){return s&&Array.isArray(s.tasks)&&s.tasks.length<=80&&Array.isArray(s.exams)&&s.exams.length<=40&&Number.isInteger(s.review)&&s.review>=1&&s.review<=10&&Number.isInteger(s.block)&&s.block>=0&&s.block<=30&&(!('limit'in s)||goodHours(s.limit))&&s.tasks.every(t=>typeof t.id==='string'&&fileJSON(t.id)&&typeof t.name==='string'&&typeof t.course==='string'&&isDate(t.due)&&Number.isInteger(t.days)&&t.days>=1&&t.days<=10&&(!('hours'in t)||goodHours(t.hours)))&&new Set(s.tasks.map(t=>t.id)).size===s.tasks.length&&s.exams.every(e=>typeof e.name==='string'&&isDate(e.start)&&isDate(e.end)&&e.start<=e.end)}
+function goodHours(n){return n>=0.5&&n<=4&&Number.isInteger(n*2)}
+function initial(){return{tasks:[{id:'t1',name:'통계학 과제 2',course:'통계학',due:day(today,13),days:3},{id:'t2',name:'경영학원론 보고서',course:'경영학원론',due:day(today,13),days:2},{id:'t3',name:'데이터분석 프로젝트',course:'데이터분석',due:day(today,55),days:3}],exams:[{name:'중간고사',start:day(today,48),end:day(today,52)}],review:1,block:2,limit:2,adjusted:false}}
 let state=load(initial);
-function calc(){let events=[],notes=[];for(const t of state.tasks){let cursor=day(t.due,-1),skipped=new Set(),work=[];function take(){for(let i=0;i<4000;i++){let clash=state.exams.filter(e=>cursor>=day(e.start,-state.block)&&cursor<=e.end);if(!clash.length){let d=cursor;cursor=day(cursor,-1);return d}clash.forEach(e=>skipped.add(e.name+'('+e.start.slice(5)+'~'+e.end.slice(5)+')'));cursor=day(cursor,-1)}throw Error('차단 기간이 너무 깁니다.')}
-for(let i=0;i<state.review;i++)events.push({id:t.id,date:take(),type:'review',label:'검토',task:t});
-for(let i=0;i<t.days;i++)work.unshift(take());work.forEach((d,i)=>events.push({id:t.id,date:d,type:'work',label:'작업 '+(i+1)+'/'+t.days,task:t}));events.push({id:t.id,date:t.due,type:'due',label:'제출 마감',task:t});if(skipped.size)notes.push(t.name+': '+[...skipped].join(', ')+'와 시험 '+state.block+'일 전을 피해 작업일 '+work.map(d=>d.slice(5)).join('·')+' 배치');if(work[0]<today)notes.push(t.name+': 작업 시작일이 지났습니다. 작업일 수를 줄이거나 일정을 조정하세요.')}
-let by={};events.filter(e=>e.type==='work').forEach(e=>(by[e.date]??=[]).push(e.task.name));let overlaps=Object.entries(by).filter(([d,a])=>new Set(a).size>1).sort().map(([d,a])=>d.slice(5)+' '+a.join('·'));if(overlaps.length)notes.unshift('작업일 겹침: '+overlaps.join(' / '));return{events:events.sort((a,b)=>a.date.localeCompare(b.date)||a.id.localeCompare(b.id)),notes}}
+
+let preview=false;
+function resetUI(){preview=false}
+const clock=m=>String(Math.floor(m/60)).padStart(2,'0')+String(m%60).padStart(2,'0');
+const fm=t=>t.slice(0,2)+':'+t.slice(2);
+function calc(adjust=state.adjusted){
+const limit=state.limit||2,events=[],notes=[],used={},daysWithWork=new Set(),failed=[];
+const tasks=[...state.tasks].sort((a,b)=>a.due.localeCompare(b.due));
+const blocks=state.exams.map(e=>({...e,from:day(e.start,-state.block)}));
+for(const t of tasks){
+ let cursor=day(t.due,-1),skipped=new Set(),work=[];
+ function take(hours,type){
+  for(let i=0;i<4000;i++){
+   let d=cursor;
+   let clash=blocks.filter(e=>d>=e.from&&d<=e.end);
+   cursor=day(d,-1);
+   if(clash.length){clash.forEach(e=>skipped.add(e.name+'('+e.start.slice(5)+'~'+e.end.slice(5)+')'));continue}
+   if(adjust&&((used[d]||0)+hours>limit||type==='work'&&daysWithWork.has(d))){if(d<today||hours>limit){failed.push(t.name);break}continue}
+   if(adjust&&d<today){failed.push(t.name);break}
+   used[d]=(used[d]||0)+hours;if(type==='work')daysWithWork.add(d);return d
+  }
+  if(!failed.includes(t.name))failed.push(t.name);return null
+ }
+ for(let i=0;i<state.review;i++){let date=take(0.5,'review');if(date)events.push({id:t.id,date,type:'review',hours:0.5,label:'검토',task:t})}
+ for(let i=0;i<t.days;i++){let d=take(t.hours||1,'work');if(d)work.unshift(d)}
+ work.forEach((date,i)=>events.push({id:t.id,date,type:'work',hours:t.hours||1,label:'작업 '+(i+1)+'/'+t.days,task:t}));
+ events.push({id:t.id,date:t.due,type:'due',label:'제출 마감',hours:0,task:t});
+ if(skipped.size)notes.push(t.name+' · '+[...skipped].join(', ')+'와 시험 전 '+state.block+'일을 피해 작업일 '+work.map(d=>d.slice(5)).join('·')+' 배치');
+ if(work[0]<today)notes.push(t.name+' · 작업 시작일이 지났습니다. 작업일 수 또는 마감일을 조정하세요.');
+}
+events.sort((a,b)=>a.date.localeCompare(b.date)||a.id.localeCompare(b.id));
+const group={},issues=[],time={};
+for(let e of events){
+ const start=e.type==='due'?540:(time[e.date]??1140);
+ let end=start+(e.type==='due'?30:e.hours*60);
+ if(e.type!=='due')time[e.date]=end;
+ if(end>=1440)failed.push('하루에 작업과 검토가 5시간 이상입니다.');
+ e.start=clock(start);e.end=clock(end);(group[e.date]??=[]).push(e)
+}
+for(const [d,a] of Object.entries(group)){
+ const w=a.filter(e=>e.type==='work');
+ if(w.length>1||used[d]>limit)issues.push(d);
+ if(w.length>1)notes.push('작업일 겹침 · '+d.slice(5)+' '+w.map(e=>e.task.name).join(' / '));
+ if(used[d]>limit)notes.push(d.slice(5)+' · '+used[d]+'시간으로 하루 '+limit+'시간을 초과합니다.')
+}
+return {events,group,issues,notes,failed:[...new Set(failed)],used}
+}
 const enc=new TextEncoder(), icsEsc=s=>String(s).replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/,/g,'\\,').replace(/;/g,'\\;');
 function fold(s){let lines=[],line='';for(let c of s){if(enc.encode(line+c).length>75){lines.push(line);line=' '}line+=c}lines.push(line);return lines.join('\r\n')}
-function ics(events){let lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//YITI//SSU Demo//KO','CALSCALE:GREGORIAN','X-WR-CALNAME:마감 역산 일정','X-WR-TIMEZONE:Asia/Seoul'],dt=stamp().replace(/[-:]/g,'').replace(/\.\d+Z$/,'Z');for(let [i,e] of events.entries()){let d=e.date.replace(/-/g,''),s=e.type==='due'?'090000':'190000',end=e.type==='due'?'093000':e.type==='review'?'193000':'200000',label='['+e.label+'] '+e.task.name;lines.push('BEGIN:VEVENT','UID:'+e.id+'-'+d+'-'+e.type+'-'+i+'@ssu-demo','DTSTAMP:'+dt,'DTSTART:'+d+'T'+s,'DTEND:'+d+'T'+end,'SUMMARY:'+icsEsc(label),'DESCRIPTION:'+icsEsc(e.task.course+' · '+e.task.name));for(let trigger of e.type==='due'?['-P1D','-PT1H']:['-PT30M'])lines.push('BEGIN:VALARM','TRIGGER:'+trigger,'ACTION:DISPLAY','DESCRIPTION:'+icsEsc(label),'END:VALARM');lines.push('END:VEVENT')}lines.push('END:VCALENDAR');return lines.map(fold).join('\r\n')+'\r\n'}
-function render(){let {events,notes}=calc();let h='<section><h2>일정 주의 사항</h2>'+ (notes.length?notes.map(n=>'<div class="warning">'+esc(n)+'</div>').join(''):'<p class="ok">겹친 작업일 없음</p>')+'<button id="ics" class="primary">전체 일정 .ics 내보내기</button><small> 캘린더에 가져온 뒤 알림을 허용하세요.</small></section><section><h2>역산 일정</h2>';
-let groups={};events.forEach(e=>(groups[e.date]??=[]).push(e));for(let [d,a] of Object.entries(groups)){let dd=Math.round((new Date(d+'T12:00:00')-new Date(today+'T12:00:00'))/86400000);h+='<div class="item"><b>'+d.slice(5)+' '+['일','월','화','수','목','금','토'][new Date(d+'T12:00:00').getDay()]+'</b> <small>'+(dd===0?'D-day':dd>0?'D-'+dd:'D+'+(-dd))+'</small><br>'+a.map(e=>'<span class="badge">'+e.label+'</span>'+esc(e.task.name)).join('<br>')+'</div>'}
-h+='</section><section><h2>과제 추가</h2><label for="name">과제명</label><input id="name"><label for="course">과목</label><input id="course"><label for="due">제출일</label><input id="due" type="date" value="'+day(today,7)+'"><label for="days">예상 작업일 수 (1~10)</label><input id="days" type="number" min="1" max="10" value="3"><button id="add" class="primary">과제 추가</button>'+state.tasks.map(t=>'<div class="item"><b>'+esc(t.name)+'</b> '+t.due+'<div class="row"><button data-del="'+esc(t.id)+'">삭제</button><button data-ics="'+esc(t.id)+'">과제별 .ics</button></div></div>').join('')+'</section><details><summary>시험 기간 · 설정</summary><label for="review">검토일 수</label><input id="review" type="number" min="1" max="10" value="'+state.review+'"><label for="block">시험 전 차단 일수</label><input id="block" type="number" min="0" max="30" value="'+state.block+'"><button id="settings">설정 저장</button>'+state.exams.map((e,i)=>'<p>'+esc(e.name)+' '+e.start+'~'+e.end+' <button data-exam="'+i+'">삭제</button></p>').join('')+'<label for="ename">시험명</label><input id="ename"><label for="start">시작일</label><input id="start" type="date"><label for="end">종료일</label><input id="end" type="date"><button id="addexam">시험 추가</button></details><section><button id="notify">이 브라우저 알림 켜기</button><p id="notice" class="muted">페이지를 닫은 뒤 알림은 캘린더 앱에서 설정합니다.</p>'+controls+'</section>';$('app').innerHTML=h;bindCommon();const update=()=>{save();render()};
+function ics(events){let lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//YITI//SSU Demo//KO','CALSCALE:GREGORIAN','X-WR-CALNAME:마감 역산 일정','X-WR-TIMEZONE:Asia/Seoul'],dt=stamp().replace(/[-:]/g,'').replace(/\.\d+Z$/,'Z');for(let [i,e] of events.entries()){let d=e.date.replace(/-/g,''),s=e.start+'00',end=e.end+'00',label='['+e.label+'] '+e.task.name;lines.push('BEGIN:VEVENT','UID:'+e.id+'-'+d+'-'+e.type+'-'+i+'@ssu-demo','DTSTAMP:'+dt,'DTSTART:'+d+'T'+s,'DTEND:'+d+'T'+end,'SUMMARY:'+icsEsc(label),'DESCRIPTION:'+icsEsc(e.task.course+' · '+e.task.name));for(let trigger of e.type==='due'?['-P1D','-PT1H']:['-PT30M'])lines.push('BEGIN:VALARM','TRIGGER:'+trigger,'ACTION:DISPLAY','DESCRIPTION:'+icsEsc(label),'END:VALARM');lines.push('END:VEVENT')}lines.push('END:VCALENDAR');return lines.map(fold).join('\r\n')+'\r\n'}
+function compare(before,after){
+ if(after.failed.length)return '<div class="warning">조정할 시간이 부족합니다. 검토일 수, 과제별 시간 또는 하루 작업 한도를 조정하세요.<br>'+esc(after.failed.join(' · '))+'</div>';
+ const dates=(plan,t)=>plan.events.filter(e=>e.id===t.id&&e.type!=='due').map(e=>e.date.slice(5)).join(' · ');
+ let changes=state.tasks.filter(t=>dates(before,t)!==dates(after,t));
+ return '<h2>작업일 조정안</h2><p>마감이 빠른 과제부터, 마감일이 같으면 등록한 순서로 배치합니다. 하루 한 과제의 작업을 배정하고 검토 시간은 따로 더합니다.</p><div class="two"><div class="soft"><b>조정 전</b><h3>충돌 '+before.issues.length+'일</h3>하루 최대 '+Math.max(0,...Object.values(before.used))+'시간</div><div class="soft"><b>조정 후</b><h3>충돌 '+after.issues.length+'일</h3>하루 최대 '+Math.max(0,...Object.values(after.used))+'시간</div></div>'+changes.map(t=>'<div class="item"><b>'+esc(t.name)+'</b><p class="muted">작업일과 검토일 · 마감 '+t.due+'</p><div>기존　'+dates(before,t)+'</div><div class="sub">변경　'+dates(after,t)+'</div></div>').join('')+(changes.length?'<div class="row"><button class="primary" id="apply">조정안 적용</button><button id="backTo">취소</button></div>':'<p>이미 조건에 맞게 배치되어 있습니다.</p>')
+}
+function render(){
+ let before=calc(false),after=calc(true);
+ if(state.adjusted&&after.failed.length){state.adjusted=false;preview=true}
+ let plan=state.adjusted?after:before,{events,group,issues,notes}=plan;
+ let label=state.adjusted?'조정된 일정':preview?'조정안 검토':'기본 일정';
+ let header='<div class="panel info"><div class="kicker">'+label+'　/　과제 '+state.tasks.length+'개</div><h2>'+(issues.length?'작업일 충돌 <strong>'+issues.length+'일</strong>':state.tasks.length?'겹친 작업일 없음':'등록된 과제 없음')+'</h2><p>하루 '+(state.limit||2)+'시간 이내 · 검토 '+state.review+'일<br>시험 시작 '+state.block+'일 전부터 시험 종료일까지 제외</p><div class="row">'+(state.adjusted?'<button id="undo">기본 일정으로 되돌리기</button>':preview?'<button id="cancel">기존 일정 유지</button>':'<button id="preview">작업일 조정안 보기 →</button>')+'</div></div>';
+ let h=tabs({plan:'역산 일정',addTo:'과제',settingTab:'시험·시간 설정'},'plan')+'<div class="grid planner"><div class="stack maincol">';
+ h+='<section class="panel" id="agenda">'+(preview?compare(before,after)+'<hr class="sep">':'')+'<div class="spread"><h2>역산 일정</h2><button id="ics" class="primary" '+(!events.length||plan.failed.length?'disabled':'')+'>캘린더로 내보내기</button></div><p class="muted">.ics 파일을 캘린더 앱에 등록하고 알림을 허용하세요.'+(preview?' 내보내기는 적용된 일정 기준입니다.':'')+'</p>';
+ if(plan.failed.length)h+='<div class="warning">해당 날짜에 전체 일정을 배치하지 못했습니다. 입력을 조정하거나 조정안을 적용한 뒤 내보내세요.</div>';
+ if(!events.length)h+='<div class="soft">과제를 추가하면 작업일과 검토일이 표시됩니다.</div>';
+ for(const[d,items]of Object.entries(group)){
+ const dd=Math.round((new Date(d+'T12:00:00')-new Date(today+'T12:00:00'))/86400000);
+ h+='<div class="dateRow '+(issues.includes(d)?'clash':'')+'"><div><b class="date">'+d.slice(5).replace('-','.')+'</b><small>'+'일월화수목금토'[new Date(d+'T12:00:00').getDay()]+' · '+(dd===0?'오늘':dd>0?'D-'+dd:'D+'+(-dd))+'</small></div><div>'+items.map(e=>'<div class="event"><span class="badge '+e.type+'">'+e.label+'</span><b>'+esc(e.task.name)+'</b><small class="num">'+(Number(e.end)>2359?'시간 조정 필요':fm(e.start)+'–'+fm(e.end))+'</small></div>').join('')+'</div></div>'
+ }
+ h+='</section></div><aside class="stack sidecol">'+header+'<section class="panel"><div class="sub">일정 진단</div><h2>배치 근거</h2>'+(notes.length?notes.map(n=>'<div class="'+(n.includes('피해 작업일')?'soft':'warning')+'">'+esc(n)+'</div>').join(''):'<div class="ok">하루 작업 한도 안에 배치했습니다.</div>')+'<small>한 날짜에 두 과제의 작업이 겹치거나 검토를 포함한 총시간이 한도를 넘으면 충돌로 표시합니다. 제출 일정은 오전 9시 알림으로 등록합니다.</small></section></aside></div>';
+ h+='<section class="panel" id="taskarea"><h2>과제 추가</h2><div class="two"><div><label for="name">과제명</label><input id="name" maxlength="90" placeholder="예) 중간 발표 자료"></div><div><label for="course">과목</label><input id="course" maxlength="60" placeholder="예) 데이터분석"></div></div><div class="three"><div><label for="due">제출일</label><input id="due" type="date" value="'+day(today,7)+'"></div><div><label for="days">작업일 수 (1~10일)</label><input id="days" type="number" value="3" min="1" max="10"></div><div><label for="hours">하루 작업 (0.5~4시간)</label><input id="hours" type="number" min=".5" step=".5" max="4" value="1"></div></div><div class="row"><button id="add" class="primary">과제 추가</button></div>'+state.tasks.map(t=>'<div class="item spread"><div><b>'+esc(t.name)+'</b><br><small>'+esc(t.course)+' · '+t.due+' 마감 · '+t.days+'일 × '+(t.hours||1)+'시간</small></div><div class="row"><button data-ics="'+esc(t.id)+'" '+(plan.failed.length?'disabled':'')+'>과제별 .ics</button><button data-del="'+esc(t.id)+'">삭제</button></div></div>').join('')+'</section>';
+ h+='<details id="settingsPanel"><summary>시험 기간 · 시간 설정</summary><p>작업과 검토는 매일 19시부터 순서대로 잡습니다. 검토는 과제당 하루 30분입니다. 변경하면 기본 일정으로 돌아갑니다.</p><label for="limit">하루 작업·검토 한도 (0.5~4시간)</label><input id="limit" type="number" min=".5" max="4" step=".5" value="'+(state.limit||2)+'"><label for="review">검토일 수</label><input id="review" type="number" min="1" max="10" value="'+state.review+'"><label for="block">시험 전 차단 일수</label><input id="block" type="number" min="0" max="30" value="'+state.block+'"><button id="settings">설정 저장</button>'+state.exams.map((e,i)=>'<p>'+esc(e.name)+' '+e.start+'~'+e.end+' <button data-exam="'+i+'">삭제</button></p>').join('')+'<label for="ename">시험명</label><input id="ename"><label for="start">시작일</label><input id="start" type="date"><label for="end">종료일</label><input id="end" type="date"><button id="addexam">시험 추가</button></details><section class="panel"><button id="notify">브라우저 알림 권한 확인</button><p id="notice" class="muted">페이지를 닫은 뒤 알림은 캘린더 앱에서 설정합니다.</p>'+controls+'</section>';$('app').innerHTML=h;bindCommon();const update=(keep=false)=>{if(!keep)state.adjusted=false;preview=false;save();render()};
+$('plan').onclick=()=>{preview=false;render();topOfLab()};
+$('addTo').onclick=()=>{$('taskarea').scrollIntoView();$('name').focus()};
+$('settingTab').onclick=()=>{$('settingsPanel').open=true;$('settingsPanel').scrollIntoView()};
+if($('preview'))$('preview').onclick=()=>{preview=true;render();$('agenda').scrollIntoView()};
+if($('backTo'))$('backTo').onclick=()=>{preview=false;render();topOfLab()};if($('apply'))$('apply').onclick=()=>{state.adjusted=true;update(true);topOfLab();msg('조정안을 적용했습니다.')};
+if($('undo'))$('undo').onclick=()=>{update();topOfLab()};
+if($('cancel'))$('cancel').onclick=()=>{preview=false;render();topOfLab()};
 $('ics').onclick=()=>download('deadline-plan.ics',ics(events),'text/calendar;charset=utf-8');document.querySelectorAll('[data-ics]').forEach(b=>b.onclick=()=>download('deadline-plan.ics',ics(events.filter(e=>e.id===b.dataset.ics)),'text/calendar;charset=utf-8'));document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{state.tasks=state.tasks.filter(t=>t.id!==b.dataset.del);update()});
-$('add').onclick=()=>{let name=$('name').value.trim(),course=$('course').value.trim(),due=$('due').value,days=+$('days').value;if(!name||!course||!due||!Number.isInteger(days)||days<1||days>10){msg('과제명·과목·날짜와 작업일 1~10을 입력하세요.');return}state.tasks.push({id:'t'+Date.now()+'-'+Math.random().toString(36).slice(2,6),name,course,due,days});msg('');update()};
-$('settings').onclick=()=>{let r=+$('review').value,b=+$('block').value;if(!Number.isInteger(r)||r<1||r>10||!Number.isInteger(b)||b<0||b>30){msg('검토일 1~10, 차단일 0~30을 입력하세요.');return}state.review=r;state.block=b;update()};$('addexam').onclick=()=>{let name=$('ename').value.trim(),start=$('start').value,end=$('end').value;if(!name||!start||!end||start>end){msg('시험명과 올바른 시작·종료일을 입력하세요.');return}state.exams.push({name,start,end});update()};document.querySelectorAll('[data-exam]').forEach(b=>b.onclick=()=>{state.exams.splice(+b.dataset.exam,1);update()});
+$('add').onclick=()=>{let name=$('name').value.trim(),course=$('course').value.trim(),due=$('due').value,days=+$('days').value,hours=+$('hours').value;if(!goodHours(hours)||!isDate(due)||due<today||state.tasks.length>=80){msg('오늘 이후 제출일과 0.5시간 단위의 작업 시간을 확인하세요. 최대 80개까지 등록합니다.');return}if(!name||!course||!due||!Number.isInteger(days)||days<1||days>10){msg('과제명·과목·날짜와 작업일 1~10을 입력하세요.');return}state.tasks.push({id:'t'+Date.now()+'-'+Math.random().toString(36).slice(2,6),name,course,due,days,hours});update();topOfLab();msg("과제가 추가되었습니다.")};
+$('settings').onclick=()=>{let r=+$('review').value,b=+$('block').value;if(!Number.isInteger(r)||r<1||r>10||!Number.isInteger(b)||b<0||b>30){msg('검토일 1~10, 차단일 0~30을 입력하세요.');return}let L=+$('limit').value;if(!goodHours(L)){msg('0.5~4시간을 0.5시간 단위로 입력하세요.');return}state.limit=L;state.review=r;state.block=b;update();topOfLab()};$('addexam').onclick=()=>{let name=$('ename').value.trim(),start=$('start').value,end=$('end').value;if(!name||!isDate(start)||!isDate(end)||start>end||state.exams.length>=40){msg('시험명과 올바른 시작·종료일을 입력하세요.');return}state.exams.push({name,start,end});update();topOfLab()};document.querySelectorAll('[data-exam]').forEach(b=>b.onclick=()=>{state.exams.splice(+b.dataset.exam,1);update()});
 $('notify').onclick=async()=>{let p='denied';try{if('Notification'in window)p=await Notification.requestPermission()}catch(e){}$('notice').textContent=p==='granted'?'권한이 허용되었습니다. 페이지를 닫은 뒤에는 캘린더 앱의 알림을 사용하세요.':'알림 권한이 없어도 일정은 이 화면과 내보낸 캘린더에 남습니다.'}
 }
 
-if(scenario) $("scenario").innerHTML='<span class="badge scenario">시연 상태</span>';if(Q.get("shot")==="1"){$("guide").open=false;document.body.classList.add("shot")}render();
+if(scenario)$("scenario").textContent="· 가상 예시"; render();
 </script></body></html>
